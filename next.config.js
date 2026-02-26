@@ -1,11 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  output: 'export', // Enable static export for GitHub Pages
+  output: 'export',
   images: {
-    unoptimized: true, // Required for static export
+    unoptimized: true,
   },
-  basePath: '', // Will be updated with your repo name for GitHub Pages
+  basePath: process.env.NODE_ENV === 'production' ? '/PORTFOLIO' : '',
+  assetPrefix: process.env.NODE_ENV === 'production' ? '/PORTFOLIO/' : '',
 }
 
 module.exports = nextConfig
